@@ -1,0 +1,42 @@
+{
+  "function": "processEvents",
+  "returns": "vector<string>",
+  "params": [
+    {
+      "name": "events",
+      "type": "vector<string>"
+    }
+  ],
+  "cases": [
+    {
+      "name": "example_1",
+      "args": [
+        [
+          "ADD_GIFTCARD a 50",
+          "ADD_GIFTCARD b 30",
+          "CHARGE 40",
+          "CHARGE 25"
+        ]
+      ],
+      "expected": [
+        "OK",
+        "OK",
+        "a:40",
+        "a:10,b:15"
+      ]
+    },
+    {
+      "name": "example_2",
+      "args": [
+        [
+          "ADD_GIFTCARD a 10",
+          "CHARGE 11"
+        ]
+      ],
+      "expected": [
+        "OK",
+        "DECLINED"
+      ]
+    }
+  ]
+}
