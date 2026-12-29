@@ -1,0 +1,18 @@
+{
+  "function": "solve",
+  "returns": "vector<string>",
+  "params": [
+    {
+      "name": "input",
+      "type": "vector<string>"
+    }
+  ],
+  "cases": [
+    {
+      "name": "empty_input",
+      "args": [[]],
+      "expected": null,
+      "ungraded": true
+    }
+  ]
+}

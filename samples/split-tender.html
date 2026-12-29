@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head><title>OA</title><style>.chrome{display:none}</style></head>
+  <body>
+    <nav>Language C++ Python Submit</nav>
+    <header>Timer 45:00</header>
+    <h1>Split Tender</h1>
+    <p>Implement:</p>
+    <pre>vector&lt;string&gt; processEvents(vector&lt;string&gt; events);</pre>
+    <p>You process gift-card events in order and return one result string per event.</p>
+    <h2>Events</h2>
+    <p><code>ADD_GIFTCARD &lt;card_id&gt; &lt;amount&gt;</code> appends a new card and returns OK. Duplicate ids or non-positive amounts return INVALID.</p>
+    <p><code>CHARGE &lt;amount&gt;</code> drains cards in insertion order. If the total balance is too small, return DECLINED and do not change balances. On success return splits like a:10,b:15.</p>
+    <h2>Example 1</h2>
+    <p>Input:</p>
+    <pre>["ADD_GIFTCARD a 50", "ADD_GIFTCARD b 30", "CHARGE 40", "CHARGE 25"]</pre>
+    <p>Output:</p>
+    <pre>["OK", "OK", "a:40", "a:10,b:15"]</pre>
+    <h2>Constraints</h2>
+    <ul>
+      <li>1 &lt;= events.length &lt;= 10000</li>
+    </ul>
+    <button>Submit</button>
+    <footer>Run Code</footer>
+  </body>
+</html>

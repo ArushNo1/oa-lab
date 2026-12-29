@@ -1,0 +1,62 @@
+{
+  "function": "processEvents",
+  "returns": "vector<string>",
+  "params": [
+    {
+      "name": "events",
+      "type": "vector<string>"
+    }
+  ],
+  "cases": [
+    {
+      "name": "drain_exact",
+      "args": [["ADD_GIFTCARD a 10", "ADD_GIFTCARD b 5", "CHARGE 15"]],
+      "expected": ["OK", "OK", "a:10,b:5"]
+    },
+    {
+      "name": "skip_zero",
+      "args": [["ADD_GIFTCARD a 5", "CHARGE 5", "ADD_GIFTCARD b 7", "CHARGE 7"]],
+      "expected": ["OK", "a:5", "OK", "b:7"]
+    },
+    {
+      "name": "dup_card",
+      "args": [["ADD_GIFTCARD a 5", "ADD_GIFTCARD a 9", "CHARGE 5"]],
+      "expected": ["OK", "INVALID", "a:5"]
+    },
+    {
+      "name": "zero_amount",
+      "args": [["ADD_GIFTCARD a 0", "ADD_GIFTCARD b 4", "CHARGE 0", "CHARGE 4"]],
+      "expected": ["INVALID", "OK", "INVALID", "b:4"]
+    },
+    {
+      "name": "declined_no_mutate",
+      "args": [["ADD_GIFTCARD a 3", "CHARGE 4", "CHARGE 3"]],
+      "expected": ["OK", "DECLINED", "a:3"]
+    },
+    {
+      "name": "fifo_tie",
+      "args": [["ADD_GIFTCARD x 8", "ADD_GIFTCARD y 8", "CHARGE 8", "CHARGE 8"]],
+      "expected": ["OK", "OK", "x:8", "y:8"]
+    },
+    {
+      "name": "single_partial",
+      "args": [["ADD_GIFTCARD a 100", "CHARGE 1", "CHARGE 99"]],
+      "expected": ["OK", "a:1", "a:99"]
+    },
+    {
+      "name": "empty_charge",
+      "args": [["CHARGE 1"]],
+      "expected": ["DECLINED"]
+    },
+    {
+      "name": "invalid_op",
+      "args": [["FOO", "ADD_GIFTCARD a 2", "CHARGE 2"]],
+      "expected": ["INVALID", "OK", "a:2"]
+    },
+    {
+      "name": "multi_split",
+      "args": [["ADD_GIFTCARD a 2", "ADD_GIFTCARD b 2", "ADD_GIFTCARD c 2", "CHARGE 5"]],
+      "expected": ["OK", "OK", "OK", "a:2,b:2,c:1"]
+    }
+  ]
+}

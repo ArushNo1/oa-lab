@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Tests",
+      "type": "shell",
+      "command": "python3",
+      "args": ["cli/run_tests.py", "${input:problemSlug}"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Hidden Only",
+      "type": "shell",
+      "command": "python3",
+      "args": ["cli/run_tests.py", "${input:problemSlug}", "--hidden-only"],
+      "problemMatcher": []
+    },
+    {
+      "label": "New Problem",
+      "type": "shell",
+      "command": "python3",
+      "args": ["cli/new_problem.py", "${input:specPath}", "--slug", "${input:problemSlug}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Get Hint (Tier 1)",
+      "type": "shell",
+      "command": "python3",
+      "args": ["cli/hint.py", "${input:problemSlug}", "--tier", "1"],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "problemSlug",
+      "type": "promptString",
+      "description": "Problem slug",
+      "default": "split-tender"
+    },
+    {
+      "id": "specPath",
+      "type": "promptString",
+      "description": "Path to pasted HTML/text/markdown spec",
+      "default": "samples/split-tender.md"
+    }
+  ]
+}

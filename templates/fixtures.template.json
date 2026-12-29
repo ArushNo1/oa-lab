@@ -1,0 +1,25 @@
+{
+  "function": "solve",
+  "returns": "vector<string>",
+  "params": [
+    {
+      "name": "input",
+      "type": "vector<string>"
+    }
+  ],
+  "cases": [
+    {
+      "name": "example_1",
+      "args": [
+        [
+          "ADD_GIFTCARD a 10",
+          "CHARGE 4"
+        ]
+      ],
+      "expected": [
+        "OK",
+        "a:4"
+      ]
+    }
+  ]
+}
